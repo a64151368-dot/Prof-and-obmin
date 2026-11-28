@@ -91,6 +91,8 @@ html,body{background:var(--page);margin:0;padding:0;overflow:hidden}
 .ev-kick{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6a7894}
 .ev h1{margin:6px 0 8px;font-family:var(--hand);font-weight:700;font-size:clamp(38px,5vw,58px);line-height:1;color:#25314f}
 .ev-lead{margin:0;max-width:66ch;font-size:17px;font-weight:600}
+.ev .cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.ev .cards.c4{grid-template-columns:1fr}}
 .ev-sum{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .ev-sum li{display:flex;align-items:baseline;gap:8px;padding:8px 16px;border-radius:999px;background:#fff;box-shadow:0 8px 18px -12px rgba(60,80,140,.45);font-size:14px;font-weight:700}
 .ev-sum b{font-family:var(--hand);font-size:30px;line-height:1;color:var(--ink-teal)}
@@ -249,7 +251,7 @@ dialog.ev::backdrop{background:rgba(40,50,90,.35);backdrop-filter:blur(6px);-web
     <h1 id="evTitle"><span class="c-blue">Чим я ділюся</span> з колегами</h1>
     <p class="ev-lead">Тут лише те, що я сама представила й організувала для педагогів і батьків: дата, роль, аудиторія, підтвердження. Де я навчалася — у хмаринках «Професійні спільноти» та «Обмін досвідом».</p>
     <ul class="ev-sum">
-      <li><b>3</b>виступи на педрадах</li>
+      <li><b>4</b>виступи на педрадах</li>
       <li><b>3</b>предметні тижні МІФ</li>
       <li><b>1</b>батьківський всеобуч</li>
     </ul>
@@ -258,7 +260,18 @@ dialog.ev::backdrop{background:rgba(40,50,90,.35);backdrop-filter:blur(6px);-web
   
 
   <div class="grp"><span class="grp-t c-blue">Виступи перед колегами</span>
-  <div class="cards">
+  <div class="cards c4">
+    <article class="card" style="--a:var(--ink-rose,#C4386E)">
+      <p class="when">жовтень 2023 · педагогічна рада</p>
+      <h3>«Про домашні завдання як чинник формування в учнів інтересу до навчання та розвитку ключових компетентностей»</h3>
+      <dl>
+        <dt>Захід</dt><dd>педрада ліцею, жовтень 2023 (питання 2 порядку денного)</dd>
+        <dt>Роль</dt><dd>доповідач</dd>
+        <dt>Аудиторія</dt><dd>педагогічний колектив ліцею</dd>
+        <dt>Що представила</dt><dd>досвід 2022/2023 н. р.: п’ять типів домашніх завдань (на вибір, домашній експеримент, задача з життя, інтерактивний тренажер, учень як автор) та онлайн-інструменти для них</dd>
+      </dl>
+      <p class="proof">Підтвердження: план роботи ліцею на 2023/2024 н. р. · <a href="https://a64151368-dot.github.io/Prof-and-obmin/vystupy/domashni-zavdannia.html" target="_blank" rel="noopener">текст виступу ↗</a> · <a href="https://a64151368-dot.github.io/Prof-and-obmin/domashni-zavdannia-prezentatsiia.pptx" target="_blank" rel="noopener">презентація ↗</a></p>
+    </article>
     <article class="card" style="--a:var(--ink-blue)">
       <p class="when">2024/2025 н. р. · педагогічна рада</p>
       <h3>«Маршрутний лист як інструмент самостійного руху учня: від цілі до рефлексії»</h3>
@@ -268,7 +281,7 @@ dialog.ev::backdrop{background:rgba(40,50,90,.35);backdrop-filter:blur(6px);-web
         <dt>Аудиторія</dt><dd>педагогічний колектив ліцею</dd>
         <dt>Що представила</dt><dd>будову маршрутного листа: особиста ціль, кроки, підказки, самоперевірка, рефлексія; зразки листів</dd>
       </dl>
-      <p class="proof">Підтвердження: <a href="https://a64151368-dot.github.io/Prof-and-obmin/vystupy/marshrutnyi-lyst.html" target="_blank" rel="noopener">текст виступу ↗</a> · <a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">маршрутні листи у відкритому доступі ↗</a></p>
+      <p class="proof">Підтвердження: <a href="https://a64151368-dot.github.io/Prof-and-obmin/vystupy/marshrutnyi-lyst.html" target="_blank" rel="noopener">текст виступу ↗</a> · <a href="https://a64151368-dot.github.io/Prof-and-obmin/marshrutnyi-lyst-prezentatsiia.pptx" target="_blank" rel="noopener">презентація ↗</a> · <a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">маршрутні листи у відкритому доступі ↗</a></p>
     </article>
     <article class="card" style="--a:var(--ink-violet)">
       <p class="when">2024/2025 н. р. · педагогічна рада</p>
