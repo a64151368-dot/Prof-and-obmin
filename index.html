@@ -14,8 +14,7 @@
   --hand:"Caveat","Marck Script","Comic Sans MS",cursive;
   color-scheme:light;
 }
-html,body{background:var(--page);margin:0;padding:0;overflow-x:hidden}
-html{scroll-behavior:smooth}
+html,body{background:var(--page);margin:0;padding:0;overflow:hidden}
 :root{padding:0!important}
 
 .stage{
@@ -87,7 +86,7 @@ html{scroll-behavior:smooth}
 .cue{position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 22px -10px rgba(60,80,140,.5);font:800 14px "Nunito",system-ui,sans-serif;color:#2b3a66;text-decoration:none;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
 .cue span{display:inline-block;animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
-.ev{position:relative;overflow-wrap:anywhere;max-width:1120px;margin:0 auto;padding:46px max(18px,env(safe-area-inset-left)) 60px;font:500 16px/1.55 "Nunito",system-ui,sans-serif;color:#33415c}
+.ev{overflow-wrap:anywhere;font:500 16px/1.55 "Nunito",system-ui,sans-serif;color:#33415c}
 .ev a{color:var(--ink-blue);font-weight:800}
 .ev-kick{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6a7894}
 .ev h1{margin:6px 0 8px;font-family:var(--hand);font-weight:700;font-size:clamp(38px,5vw,58px);line-height:1;color:#25314f}
@@ -126,6 +125,23 @@ html{scroll-behavior:smooth}
   .ev-sum li{font-size:13px;padding:6px 12px}
 }
 @media (prefers-reduced-motion:reduce){.cue span{animation:none}}
+.cue{bottom:max(18px,env(safe-area-inset-bottom));border:2px solid rgba(255,255,255,.95);cursor:pointer;font-size:15px;padding:11px 20px;background:linear-gradient(120deg,rgba(255,255,255,.95),rgba(236,229,255,.95));color:#3d2f86;animation:glow 2.6s ease-in-out infinite}
+.cue .star{color:var(--ink-amber);font-size:18px;animation:none}
+.cue .go{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(122,79,208,.18),0 8px 22px -10px rgba(60,80,140,.5)}}
+dialog.ev{width:min(1120px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;border:0;border-radius:26px;padding:34px clamp(16px,4vw,44px) 40px;background:var(--page);box-shadow:0 30px 80px -30px rgba(30,40,90,.6);overflow:auto}
+dialog.ev::backdrop{background:rgba(40,50,90,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.x{position:sticky;top:0;float:right;margin:-18px -14px 0 0;width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 6px 16px -8px rgba(60,80,140,.6);font:700 26px/1 "Nunito",sans-serif;color:#3d2f86;cursor:pointer;z-index:2}
+.also{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.also a{display:grid;gap:2px;height:100%;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.85);box-shadow:0 10px 22px -16px rgba(60,80,140,.55);text-decoration:none;color:#33415c}
+.also b{color:var(--ink-violet);font-size:15px}
+.also span{font-size:13px;font-weight:600;line-height:1.35}
+.also a:hover{background:#fff}
+@media(max-width:960px){.also{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.also{grid-template-columns:1fr}.cue{font-size:12.5px;padding:9px 14px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 28px)}}
+@media (prefers-reduced-motion:reduce){.cue,.cue .go{animation:none}}
+
 </style>
 
 <main class="stage">
@@ -224,24 +240,22 @@ html{scroll-behavior:smooth}
   </svg>
 </div>
 
-<a class="cue" href="#evidence">Докази: виступи, експертна робота, публікації <span aria-hidden="true">↓</span></a>
+<button type="button" class="cue" id="openEv" aria-haspopup="dialog"><span class="star" aria-hidden="true">★</span> Мій внесок: виступи, методичне об’єднання, тижні МІФ <span class="go" aria-hidden="true">→</span></button>
 </main>
 
-<section id="evidence" class="ev">
+<dialog id="evidence" class="ev" aria-labelledby="evTitle"><button type="button" class="x" id="closeEv" aria-label="Закрити">×</button>
   <header class="ev-head">
-    <p class="ev-kick">Професійні спільноти та обмін досвідом</p>
-    <h1><span class="c-blue">Поширюю</span> власний досвід <span class="c-rose">і навчаюся</span> в колег</h1>
-    <p class="ev-lead">Спершу — те, чим я ділюся з іншими педагогами: виступи, методичне керівництво, експертна робота, публікації. Нижче окремо — заходи, де я навчалася сама.</p>
+    <p class="ev-kick">Поширення педагогічного досвіду</p>
+    <h1 id="evTitle"><span class="c-blue">Чим я ділюся</span> з колегами</h1>
+    <p class="ev-lead">Тут лише те, що я сама представила й організувала для педагогів і батьків: дата, роль, аудиторія, підтвердження. Де я навчалася — у хмаринках «Професійні спільноти» та «Обмін досвідом».</p>
     <ul class="ev-sum">
       <li><b>3</b>виступи на педрадах</li>
       <li><b>3</b>предметні тижні МІФ</li>
-      <li><b>1</b>експертна роль · GTP</li>
-      <li><b>15</b>публікацій</li>
       <li><b>1</b>батьківський всеобуч</li>
     </ul>
   </header>
 
-  <h2 class="ev-h2"><span class="num">1</span><span class="c-teal">Поширення</span> власного досвіду</h2>
+  
 
   <div class="grp"><span class="grp-t c-blue">Виступи перед колегами</span>
   <div class="cards">
@@ -314,52 +328,16 @@ html{scroll-behavior:smooth}
     </article>
   </div></div>
 
-  <div class="grp"><span class="grp-t c-violet">Експертна діяльність і матеріали для колег</span>
-  <div class="cards">
-    <article class="card" style="--a:var(--ink-violet)">
-      <p class="when">липень 2025 · Дніпро</p>
-      <h3>Асесорка Global Teacher Prize Ukraine</h3>
-      <dl>
-        <dt>Організатор</dt><dd>Global Teacher Prize Ukraine, регіональний осередок</dd>
-        <dt>Роль</dt><dd>асесорка: оцінювала за критеріями анкети педагогів з усієї України</dd>
-        <dt>Що взяла в практику</dt><dd>сильну практику видно за тим, що змінилося для учнів, — цей критерій я застосовую до власних результатів</dd>
-      </dl>
-      <p class="proof">Підтвердження: подяка від премії · <a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener">фото й опис ↗</a></p>
-    </article>
-    <article class="card" style="--a:var(--ink-blue)">
-      <p class="when">2023–2027</p>
-      <h3>15 публікацій на «Всеосвіті» та «На Урок»</h3>
-      <dl>
-        <dt>Що</dt><dd>маршрутні листи, цифрові ресурси, квести, критерії оцінювання, сценарії заходів, експериментальна робота</dd>
-        <dt>Аудиторія</dt><dd>учителі України, відкритий доступ</dd>
-      </dl>
-      <p class="proof"><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">Перелік публікацій ↗</a></p>
-    </article>
-    <article class="card" style="--a:var(--ink-teal)">
-      <p class="when">2024–2026</p>
-      <h3>Матеріали за підсумками конгресів і тренінгів</h3>
-      <dl>
-        <dt>Що</dt><dd>«Тьюторинг як технологія життєстійкості» — каталог матеріалів для колег; «Олімпіада як видимий успіх»; опис технології Catch-Up з відеоуроком; посібник «8 практик безпеки та стійкості»</dd>
-        <dt>Аудиторія</dt><dd>колеги, відкритий доступ</dd>
-      </dl>
-      <p class="proof"><a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener">Каталог ↗</a> · <a href="https://a64151368-dot.github.io/25-Congres/" target="_blank" rel="noopener">Олімпіади ↗</a> · <a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up ↗</a> · <a href="https://a64151368-dot.github.io/Sila-st/" target="_blank" rel="noopener">8 практик ↗</a></p>
-    </article>
-  </div></div>
+  <div class="grp"><span class="grp-t c-violet">Також на сайті</span>
+  <ul class="also">
+    <li><a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener"><b>Асесорка Global Teacher Prize Ukraine</b><span>експертна оцінка анкет педагогів, липень 2025</span></a></li>
+    <li><a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener"><b>15 публікацій</b><span>«Всеосвіта» і «На Урок», 2023–2027</span></a></li>
+    <li><a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener"><b>Технологія Catch-Up</b><span>модель заняття, результати, пакет для колег</span></a></li>
+    <li><a href="https://a64151368-dot.github.io/IV-congres-T/" target="_blank" rel="noopener"><b>Каталог матеріалів для колег</b><span>за підсумками VI конгресу тьюторингу</span></a></li>
+  </ul></div>
 
-  <h2 class="ev-h2"><span class="num n2">2</span><span class="c-violet">Професійна участь</span> — де навчаюся сама</h2>
-  <div class="part" role="table" aria-label="Професійна участь">
-    <div class="ph" role="row"><span>Дата</span><span>Захід і організатор</span><span>Формат</span><span>Що взяла в практику</span></div>
-    <div role="row"><span class="d">17.06.2024</span><span><b>Перший конгрес тьюторів</b>Київ</span><span>учасниця</span><span>тьюторський підхід до надолуження втрат</span></div>
-    <div role="row"><span class="d">липень–серпень 2024</span><span><b>Тренінг «Тьюторинговий Catch-Up у середній школі»</b>ГО «Навчай для України», Карпати</span><span>учасниця · сертифікат № 04181</span><span>модель заняття, яку апробувала з 9 класом — <a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">Catch-Up ↗</a></span></div>
-    <div role="row"><span class="d">23.11.2024</span><span><b>VI Міжнародний конгрес тьюторингу</b>Київ</span><span>учасниця · 13 год</span><span>каталог матеріалів для колег</span></div>
-    <div role="row"><span class="d">січень 2025</span><span><b>Група підтримки освітян «Поруч»</b>онлайн</span><span>6 зустрічей</span><span>техніки підтримки в роботі з учнями</span></div>
-    <div role="row"><span class="d">03.05.2025</span><span><b>Міні-EdCamp Dnipro «Сильніші разом»</b>ГО «ЕдКемп Україна»</span><span>учасниця · 9 год, 0,3 ЄКТС</span><span>формат «рівний-рівному», ціль «Я зможу…», учень пояснює учневі</span></div>
-    <div role="row"><span class="d">травень 2025</span><span><b>«Освічена ініціатива»</b>ЮНІСЕФ (Agora), «Зрозуміло!»</span><span>курси · сертифікати 23.05 і 27.05.2025</span><span>безпечне спілкування з учнями, інклюзивний підхід</span></div>
-    <div role="row"><span class="d">17.06.2025</span><span><b>Конгрес «Освітній супровід в умовах війни»</b>ГО «Навчай для України», Київ</span><span>учасниця · 7 год</span><span>залучення до олімпіад усіх учнів, а не лише сильних</span></div>
-    <div role="row"><span class="d">23.06.2026</span><span><b>EduStars Circle</b>WINWIN EdTech Centre, онлайн</span><span>учасниця спільноти</span><span>безпечне використання ШІ на уроках</span></div>
-  </div>
-  <p class="ev-more">Фото, відео й сертифікати — у розділах <a href="https://a64151368-dot.github.io/Prof-spilnota/" target="_blank" rel="noopener">«Професійні спільноти»</a> та <a href="https://a64151368-dot.github.io/Obmin-dosvid/" target="_blank" rel="noopener">«Обмін досвідом»</a>.</p>
-</section>
+  
+</dialog>
 
 
 <script>
@@ -378,4 +356,15 @@ html{scroll-behavior:smooth}
 })();
 </script>
 
+<script>
+(function(){
+  var d=document.getElementById('evidence'),o=document.getElementById('openEv'),c=document.getElementById('closeEv');
+  if(!d)return;
+  function open(){if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');d.scrollTop=0;}
+  function shut(){if(d.close)d.close();else d.removeAttribute('open');if(location.hash==='#evidence')history.replaceState(null,'',location.pathname);}
+  o.addEventListener('click',open);c.addEventListener('click',shut);
+  d.addEventListener('click',function(e){if(e.target===d)shut();});
+  if(location.hash==='#evidence')open();
+})();
+</script>
 </body></html>
