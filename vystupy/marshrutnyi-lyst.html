@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Маршрутний лист як інструмент самостійного руху учня: від цілі до рефлексії · виступ Алли Сіянко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#26303f;--text:#3a4352;--mute:#7a8191;--paper:#fffdf7;--line:#e6dfcf;--hand:"Caveat","Segoe Print",cursive;--f:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:#f4efe3}
+body{margin:0;color:var(--text);font:500 17.5px/1.7 var(--f);-webkit-font-smoothing:antialiased;
+  background:
+   linear-gradient(rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   linear-gradient(90deg,rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   #f4efe3;padding:22px 14px 60px}
+a{color:var(--acc);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.back{display:block;max-width:860px;margin:0 auto 12px;font:700 22px var(--hand);text-decoration:none;color:#5b6478}
+.back:hover{color:var(--acc)}
+.sheet{position:relative;max-width:860px;margin:0 auto;background:var(--paper);border-radius:4px 4px 18px 4px;padding:46px clamp(20px,6vw,72px) 34px clamp(30px,7vw,86px);box-shadow:0 1px 0 #e8e1d0,0 18px 40px -26px rgba(60,50,20,.45)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(16px,4vw,48px);width:2px;background:#f2b6a6;opacity:.8}
+.sheet::after{content:"";position:absolute;top:-10px;left:50%;width:120px;height:24px;margin-left:-60px;background:rgba(255,236,170,.75);transform:rotate(-2deg);border-radius:2px}
+header{position:relative;padding-right:min(250px,30%)}
+.when{margin:0;font:700 25px/1 var(--hand);color:var(--acc)}
+h1{margin:10px 0 12px;font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+mark{background:linear-gradient(transparent 58%,rgba(255,206,80,.75) 58%,rgba(255,206,80,.75) 90%,transparent 90%);color:inherit;padding:0 .08em}
+.who{margin:0;font:700 26px/1.1 var(--hand);color:var(--ink)}
+.who span{font:600 15px var(--f);color:var(--mute)}
+.squig{display:block;width:200px;height:14px;margin:6px 0 0}
+.note{position:absolute;right:-10px;top:-6px;width:min(230px,30%);background:#fff3b8;padding:14px 14px 12px;transform:rotate(2.2deg);box-shadow:0 10px 18px -12px rgba(90,70,0,.55);font-size:13px;line-height:1.4;display:grid;gap:5px;border-radius:2px 2px 14px 2px}
+.note b{font:700 22px/1 var(--hand);color:#8a5a00}
+.text{margin-top:30px}
+.text p{margin:0 0 14px;max-width:68ch}
+.text h2{display:flex;align-items:baseline;gap:10px;margin:30px 0 10px;font:700 clamp(27px,3vw,33px)/1.1 var(--hand);color:var(--c,var(--ink))}
+.text h2 i{font-style:normal;flex:none;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid currentColor;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;font:800 16px var(--f);transform:rotate(-8deg) translateY(-3px)}
+.text ul{list-style:none;margin:0 0 16px;padding:0;max-width:68ch;display:grid;gap:8px}
+.text li{position:relative;padding-left:26px}
+.text li::before{content:"";position:absolute;left:2px;top:.62em;width:14px;height:3px;border-radius:3px;background:var(--acc);transform:rotate(-12deg)}
+.text b{color:var(--ink)}
+.prop{margin:30px 0 8px;padding:18px 22px 8px;border:2px dashed var(--acc);border-radius:16px 22px 14px 20px;background:rgba(255,255,255,.6)}
+.prop h2{margin-top:0}
+.prop h2 span{font:700 32px var(--hand);color:var(--acc)}
+.prop li::before{content:"✓";width:auto;height:auto;background:none;transform:none;top:0;left:0;font-weight:900;color:var(--acc)}
+.mat{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.mat h3{margin:0 0 6px;font:700 24px var(--hand);color:var(--ink)}
+.mat li::before{background:#c9c1ad;height:2px}
+footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 21px var(--hand);color:var(--mute)}
+footer button{font:700 14px var(--f);color:var(--acc);background:none;border:2px solid var(--acc);border-radius:999px;padding:6px 16px;cursor:pointer}
+@media(max-width:700px){
+  body{font-size:16.5px;padding:14px 8px 40px}
+  header{padding-right:0}
+  .note{position:relative;right:auto;top:auto;width:auto;margin:18px 6px 0 0;transform:rotate(1deg)}
+  .sheet{padding:36px 18px 28px 30px}
+  .sheet::before{left:14px}
+}
+@media print{
+  html,body{background:#fff;padding:0}
+  .back,footer button{display:none}
+  .sheet{box-shadow:none;max-width:none;padding:0 0 0 18px}
+  .sheet::after{display:none}
+  a{color:inherit}
+}
+</style></head>
+<body style="--acc:#2FA66F">
+<a class="back" href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence">← Професійні спільноти та обмін досвідом</a>
+<article class="sheet">
+  <header>
+    <p class="when">педагогічна рада · 2024/2025 навчальний рік</p>
+    <h1><mark>Маршрутний лист</mark> як інструмент самостійного руху учня: від цілі до рефлексії</h1>
+    <p class="who">Алла Сіянко, <span>учителька фізики й математики, Вищетарасівський ліцей</span></p>
+    <svg class="squig" viewBox="0 0 240 14" aria-hidden="true"><path d="M2 9 C 30 1, 50 13, 80 6 S 130 2, 160 8 S 210 12, 238 4" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>
+    <aside class="note"><b>На полях</b>
+      <span>Педрада: «Інтерактивне навчання — активність без втоми: від мотивації до рефлексії»</span>
+      <span>Роль: доповідачка</span>
+      <span>Аудиторія: педагогічний колектив ліцею</span>
+      <span>Підтвердження: текст виступу; маршрутні листи у відкритому доступі</span>
+    </aside>
+  </header>
+  <div class="text">
+<h2 style="--c:#1f8a6a"><i>1</i>Чому я заговорила про маршрутні листи</h2>
+<p>Колеги, тема нашої педради — як зробити так, щоб урок був активним, але не виснажував ні дітей, ні нас. Я хочу поділитися інструментом, який у моїх класах допомагає саме з цим, — маршрутним листом.</p>
+<p>Минулого року я помітила, що на дистанційних уроках в одному класі сидять діти з дуже різним рівнем. Одні вже розв’язали, інші ще не зрозуміли умову, треті випали через тривогу чи світло. Коли я веду всіх одним темпом, сильні нудьгують, а слабші просто чекають, поки я покажу відповідь. Маршрутний лист дає кожному змогу рухатися своїм темпом, а мені — бачити, де саме дитина зупинилася.</p>
+<h2 style="--c:#e0603a"><i>2</i>Як влаштований маршрутний лист</h2>
+<p>Це одна сторінка, на якій тема розкладена на короткі кроки. У моїх листах п’ять обов’язкових частин:</p>
+<ul>
+<li><b>Особиста ціль. </b>На початку учень своїми словами дописує речення «Я зможу…». Не «вивчити тему», а конкретно: «Я зможу розв’язати лінійне рівняння з дужками».</li>
+<li><b>Кроки. </b>Від простого до складного: пригадай правило, розглянь приклад, розв’яжи сам, перевір. Кожен крок має місце для позначки «виконано».</li>
+<li><b>Підказки. </b>Якщо крок не виходить, є куди звернутися: опорна схема, відео, приклад розв’язання. Дитина не мусить одразу питати вчителя.</li>
+<li><b>Самоперевірка. </b>Відповіді або критерії, за якими учень сам бачить, чи правильно.</li>
+<li><b>Рефлексія. </b>Наприкінці — коротке запитання до себе: що вдалося, що ще незрозуміло, з чого почну наступного разу.</li>
+</ul>
+<p>Приклади таких листів з алгебри й геометрії для 7 класу я опублікувала на «Всеосвіті»: «Лінійні рівняння», «Функція», «Розкладання многочленів на множники», «Площі плоских фігур», «Ознаки рівності трикутників».</p>
+<h2 style="--c:#7a4fd0"><i>3</i>Від мотивації до рефлексії: що змінюється в діяльності учня</h2>
+<p>На початку уроку дитина не просто чує тему, а сама формулює, що хоче вміти. Це вже мотивація, бо ціль її власна. Посередині уроку вона сама обирає, скільки часу потрібно на кожен крок, і бачить, що вже пройшла. Наприкінці відповідає не на «чи сподобався урок», а на «що лишилось незрозумілим». Ця відповідь для мене важливіша за будь-яку оцінку: з неї я планую наступний урок.</p>
+<p>Для рефлексії онлайн мені добре працюють прості формати: шкала 1–2–3 у чаті («зрозумів», «з підказкою», «треба повторити») та одне запитання на вихід: «Що вдалося найкраще і де було важко?». Відповідають усі, навіть ті, хто мовчить на уроці.</p>
+<h2 style="--c:#e09a00"><i>4</i>Чому це «активність без втоми»</h2>
+<p>Втомлює не робота, а очікування й невизначеність. Коли учень знає, куди рухається, що робити далі й де шукати допомогу, він менше смикається й більше працює. А я замість того, щоб пояснювати те саме кілька разів усьому класу, підходжу до тих, хто справді застряг.</p>
+<p>Ще одна перевага для наших умов: маршрутний лист не зникає, якщо урок перервала тривога чи вимкнули світло. Дитина повертається до того кроку, на якому зупинилася, і фотографує виконане в чат.</p>
+<section class="prop"><h2><span>Що я пропоную колегам</span></h2>
+<ul>
+<li>Почати з однієї теми, яка зазвичай «провисає», і розкласти її на 5–7 кроків.</li>
+<li>Обов’язково залишити місце для особистої цілі на початку й рефлексії в кінці: без них лист перетворюється на звичайну картку із завданнями.</li>
+<li>Не перевантажувати: одна сторінка, короткі формулювання, одна самоперевірка на кожен крок.</li>
+<li>Зібрати відповіді рефлексії й подивитися, які кроки найчастіше викликають труднощі, — саме їх варто пояснити ще раз.</li>
+</ul>
+<p>Мої маршрутні листи лежать у відкритому доступі, їх можна взяти за основу й адаптувати під будь-який предмет. Дякую за увагу.</p>
+</section>
+<section class="mat"><h3>Матеріали до виступу</h3>
+<ul>
+<li>Маршрутні листи з алгебри й геометрії, 7 клас — <a href="https://a64151368-dot.github.io/Publication/" target="_blank" rel="noopener">vseosvita.ua</a> (5 розробок).</li>
+<li>Добірка «Подолання освітніх втрат»: криголами, рефлексія, маршрутні листи — <a href="https://a64151368-dot.github.io/SYP/" target="_blank" rel="noopener">a64151368-dot.github.io/SYP/</a></li>
+</ul>
+</section>
+  </div>
+  <footer><span>Алла Сіянко · Вищетарасівський ліцей</span><button type="button" onclick="window.print()">Друкувати</button></footer>
+</article>
+</body></html>

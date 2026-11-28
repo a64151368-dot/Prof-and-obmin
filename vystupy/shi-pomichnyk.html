@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ШІ як помічник учителя фізики й математики: завдання різного рівня та інтерактивні тренажери · виступ Алли Сіянко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#26303f;--text:#3a4352;--mute:#7a8191;--paper:#fffdf7;--line:#e6dfcf;--hand:"Caveat","Segoe Print",cursive;--f:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:#f4efe3}
+body{margin:0;color:var(--text);font:500 17.5px/1.7 var(--f);-webkit-font-smoothing:antialiased;
+  background:
+   linear-gradient(rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   linear-gradient(90deg,rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   #f4efe3;padding:22px 14px 60px}
+a{color:var(--acc);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.back{display:block;max-width:860px;margin:0 auto 12px;font:700 22px var(--hand);text-decoration:none;color:#5b6478}
+.back:hover{color:var(--acc)}
+.sheet{position:relative;max-width:860px;margin:0 auto;background:var(--paper);border-radius:4px 4px 18px 4px;padding:46px clamp(20px,6vw,72px) 34px clamp(30px,7vw,86px);box-shadow:0 1px 0 #e8e1d0,0 18px 40px -26px rgba(60,50,20,.45)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(16px,4vw,48px);width:2px;background:#f2b6a6;opacity:.8}
+.sheet::after{content:"";position:absolute;top:-10px;left:50%;width:120px;height:24px;margin-left:-60px;background:rgba(255,236,170,.75);transform:rotate(-2deg);border-radius:2px}
+header{position:relative;padding-right:min(250px,30%)}
+.when{margin:0;font:700 25px/1 var(--hand);color:var(--acc)}
+h1{margin:10px 0 12px;font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+mark{background:linear-gradient(transparent 58%,rgba(255,206,80,.75) 58%,rgba(255,206,80,.75) 90%,transparent 90%);color:inherit;padding:0 .08em}
+.who{margin:0;font:700 26px/1.1 var(--hand);color:var(--ink)}
+.who span{font:600 15px var(--f);color:var(--mute)}
+.squig{display:block;width:200px;height:14px;margin:6px 0 0}
+.note{position:absolute;right:-10px;top:-6px;width:min(230px,30%);background:#fff3b8;padding:14px 14px 12px;transform:rotate(2.2deg);box-shadow:0 10px 18px -12px rgba(90,70,0,.55);font-size:13px;line-height:1.4;display:grid;gap:5px;border-radius:2px 2px 14px 2px}
+.note b{font:700 22px/1 var(--hand);color:#8a5a00}
+.text{margin-top:30px}
+.text p{margin:0 0 14px;max-width:68ch}
+.text h2{display:flex;align-items:baseline;gap:10px;margin:30px 0 10px;font:700 clamp(27px,3vw,33px)/1.1 var(--hand);color:var(--c,var(--ink))}
+.text h2 i{font-style:normal;flex:none;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid currentColor;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;font:800 16px var(--f);transform:rotate(-8deg) translateY(-3px)}
+.text ul{list-style:none;margin:0 0 16px;padding:0;max-width:68ch;display:grid;gap:8px}
+.text li{position:relative;padding-left:26px}
+.text li::before{content:"";position:absolute;left:2px;top:.62em;width:14px;height:3px;border-radius:3px;background:var(--acc);transform:rotate(-12deg)}
+.text b{color:var(--ink)}
+.prop{margin:30px 0 8px;padding:18px 22px 8px;border:2px dashed var(--acc);border-radius:16px 22px 14px 20px;background:rgba(255,255,255,.6)}
+.prop h2{margin-top:0}
+.prop h2 span{font:700 32px var(--hand);color:var(--acc)}
+.prop li::before{content:"✓";width:auto;height:auto;background:none;transform:none;top:0;left:0;font-weight:900;color:var(--acc)}
+.mat{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.mat h3{margin:0 0 6px;font:700 24px var(--hand);color:var(--ink)}
+.mat li::before{background:#c9c1ad;height:2px}
+footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 21px var(--hand);color:var(--mute)}
+footer button{font:700 14px var(--f);color:var(--acc);background:none;border:2px solid var(--acc);border-radius:999px;padding:6px 16px;cursor:pointer}
+@media(max-width:700px){
+  body{font-size:16.5px;padding:14px 8px 40px}
+  header{padding-right:0}
+  .note{position:relative;right:auto;top:auto;width:auto;margin:18px 6px 0 0;transform:rotate(1deg)}
+  .sheet{padding:36px 18px 28px 30px}
+  .sheet::before{left:14px}
+}
+@media print{
+  html,body{background:#fff;padding:0}
+  .back,footer button{display:none}
+  .sheet{box-shadow:none;max-width:none;padding:0 0 0 18px}
+  .sheet::after{display:none}
+  a{color:inherit}
+}
+</style></head>
+<body style="--acc:#7A4FD0">
+<a class="back" href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence">← Професійні спільноти та обмін досвідом</a>
+<article class="sheet">
+  <header>
+    <p class="when">педагогічна рада · 2024/2025 навчальний рік</p>
+    <h1><mark>ШІ</mark> як помічник учителя фізики й математики: завдання різного рівня та інтерактивні тренажери</h1>
+    <p class="who">Алла Сіянко, <span>учителька фізики й математики, Вищетарасівський ліцей</span></p>
+    <svg class="squig" viewBox="0 0 240 14" aria-hidden="true"><path d="M2 9 C 30 1, 50 13, 80 6 S 130 2, 160 8 S 210 12, 238 4" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>
+    <aside class="note"><b>На полях</b>
+      <span>Педрада: «Використання ШІ-технологій в освітньому процесі»</span>
+      <span>Роль: доповідачка</span>
+      <span>Аудиторія: педагогічний колектив ліцею</span>
+      <span>Підтвердження: текст виступу; сертифікат МАН № 011528 від 02.12.2024</span>
+    </aside>
+  </header>
+  <div class="text">
+<h2 style="--c:#1f8a6a"><i>1</i>З чого я почала</h2>
+<p>Колеги, взимку я пройшла курс Малої академії наук «Штучний інтелект для занять у школі та позашкіллі» (30 годин). Хочу розповісти не про ШІ загалом, а про те, як я використовую його для підготовки до уроків фізики й математики і що з цього можна взяти кожному.</p>
+<p>Головне, що я для себе зрозуміла: ШІ не замінює вчителя, але добре знімає рутину. Те, що раніше забирало вечір, — три варіанти завдань, кілька пояснень однієї теми, тренувальні вправи, — тепер можна підготувати швидше, а звільнений час витратити на дітей.</p>
+<h2 style="--c:#e0603a"><i>2</i>Одне явище — три пояснення</h2>
+<p>У класі завжди є діти, яким не підходить моє перше пояснення. Комусь потрібен приклад із життя, комусь — схема, комусь — дослід. Раніше я не встигала готувати все це до кожного уроку. Тепер прошу ШІ, наприклад, так:</p>
+<p><i>«Поясни закон Архімеда для учня 7 класу трьома способами: через побутову ситуацію, через схему й через простий дослід, який можна зробити вдома. Кожне пояснення — не довше 5 речень».</i></p>
+<p>Отримане я обов’язково перечитую й виправляю: ШІ іноді спрощує до помилки або плутає терміни. Але як чернетка це дуже економить час. На уроці учень обирає пояснення, яке йому зрозуміліше.</p>
+<h2 style="--c:#7a4fd0"><i>3</i>Завдання різного рівня</h2>
+<p>Друге, для чого я використовую ШІ, — завдання різної складності на одну тему. Прошу три рівні: базовий (за зразком), середній (зі зміною умови) і підвищений (життєва ситуація). Так легше працювати з класом, де після перерв у навчанні в дітей дуже різні прогалини: кожен отримує завдання, з яким може впоратися, і поступово переходить на наступний рівень.</p>
+<h2 style="--c:#e09a00"><i>4</i>Інтерактивні тренажери</h2>
+<p>Третій напрям — тренажери з миттєвою перевіркою. Учень відпрацьовує тему у своєму темпі, одразу бачить помилку й може пройти вправу ще раз. ШІ допомагає швидко скласти набір запитань і неправильних варіантів відповідей, а сам тренажер я збираю в знайомих сервісах. Мої тренажери з математики й фізики зібрані на сторінці Padlet Arcade.</p>
+<h2 style="--c:#3a5fd0"><i>5</i>Про що варто пам’ятати</h2>
+<ul>
+<li><b>Перевіряти все. </b>ШІ впевнено помиляється, особливо в розрахунках і одиницях вимірювання. Жодне завдання не йде до дітей без моєї перевірки.</li>
+<li><b>Не вводити персональні дані учнів. </b>Ні імен, ні оцінок, ні особистих історій.</li>
+<li><b>Зважати на вікові обмеження сервісів. </b>Більшість сервісів ШІ мають вікові обмеження, тому учнів до роботи з ними залучаю лише за правилами, про які домовилися заздалегідь.</li>
+<li><b>Помилки ШІ — теж ресурс. </b>Задача, у якій ШІ помилився, — гарне завдання для старшокласників: знайти помилку й пояснити її з погляду фізики. Це розвиває критичне мислення краще, ніж готова правильна відповідь.</li>
+</ul>
+<section class="prop"><h2><span>Що я пропоную колегам</span></h2>
+<ul>
+<li>Спробувати на одній темі: попросити ШІ три пояснення й три рівні завдань і порівняти з тим, що ви зробили б самі.</li>
+<li>Формулювати запит конкретно: клас, тема, кількість завдань, формат, обмеження за обсягом.</li>
+<li>Ділитися вдалими запитами між собою: добре складений запит — це теж методична знахідка.</li>
+</ul>
+<p>Готова показати свої приклади завдань і тренажерів і допомогти тим, хто хоче спробувати. Дякую за увагу.</p>
+</section>
+<section class="mat"><h3>Матеріали до виступу</h3>
+<ul>
+<li>Сертифікат МАН № 011528 від 02.12.2024, курс «Штучний інтелект для занять у школі та позашкіллі» (30 год).</li>
+<li>Тренажери Padlet Arcade з математики й фізики — <a href="https://a64151368-dot.github.io/Test/" target="_blank" rel="noopener">a64151368-dot.github.io/Test/</a></li>
+</ul>
+</section>
+  </div>
+  <footer><span>Алла Сіянко · Вищетарасівський ліцей</span><button type="button" onclick="window.print()">Друкувати</button></footer>
+</article>
+</body></html>

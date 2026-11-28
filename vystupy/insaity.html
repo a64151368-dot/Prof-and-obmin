@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тьюторський підхід у звичайному класі: що я перенесла з тренінгів у свій урок · виступ Алли Сіянко</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600&family=Caveat:wght@600;700&display=swap">
+<style>
+:root{--ink:#26303f;--text:#3a4352;--mute:#7a8191;--paper:#fffdf7;--line:#e6dfcf;--hand:"Caveat","Segoe Print",cursive;--f:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:#f4efe3}
+body{margin:0;color:var(--text);font:500 17.5px/1.7 var(--f);-webkit-font-smoothing:antialiased;
+  background:
+   linear-gradient(rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   linear-gradient(90deg,rgba(120,150,190,.10) 1px,transparent 1px) 0 0/24px 24px,
+   #f4efe3;padding:22px 14px 60px}
+a{color:var(--acc);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px;overflow-wrap:anywhere}
+.back{display:block;max-width:860px;margin:0 auto 12px;font:700 22px var(--hand);text-decoration:none;color:#5b6478}
+.back:hover{color:var(--acc)}
+.sheet{position:relative;max-width:860px;margin:0 auto;background:var(--paper);border-radius:4px 4px 18px 4px;padding:46px clamp(20px,6vw,72px) 34px clamp(30px,7vw,86px);box-shadow:0 1px 0 #e8e1d0,0 18px 40px -26px rgba(60,50,20,.45)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(16px,4vw,48px);width:2px;background:#f2b6a6;opacity:.8}
+.sheet::after{content:"";position:absolute;top:-10px;left:50%;width:120px;height:24px;margin-left:-60px;background:rgba(255,236,170,.75);transform:rotate(-2deg);border-radius:2px}
+header{position:relative;padding-right:min(250px,30%)}
+.when{margin:0;font:700 25px/1 var(--hand);color:var(--acc)}
+h1{margin:10px 0 12px;font-size:clamp(26px,3.6vw,38px);line-height:1.15;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+mark{background:linear-gradient(transparent 58%,rgba(255,206,80,.75) 58%,rgba(255,206,80,.75) 90%,transparent 90%);color:inherit;padding:0 .08em}
+.who{margin:0;font:700 26px/1.1 var(--hand);color:var(--ink)}
+.who span{font:600 15px var(--f);color:var(--mute)}
+.squig{display:block;width:200px;height:14px;margin:6px 0 0}
+.note{position:absolute;right:-10px;top:-6px;width:min(230px,30%);background:#fff3b8;padding:14px 14px 12px;transform:rotate(2.2deg);box-shadow:0 10px 18px -12px rgba(90,70,0,.55);font-size:13px;line-height:1.4;display:grid;gap:5px;border-radius:2px 2px 14px 2px}
+.note b{font:700 22px/1 var(--hand);color:#8a5a00}
+.text{margin-top:30px}
+.text p{margin:0 0 14px;max-width:68ch}
+.text h2{display:flex;align-items:baseline;gap:10px;margin:30px 0 10px;font:700 clamp(27px,3vw,33px)/1.1 var(--hand);color:var(--c,var(--ink))}
+.text h2 i{font-style:normal;flex:none;width:34px;height:34px;display:grid;place-items:center;border:2.5px solid currentColor;border-radius:52% 48% 55% 45%/48% 55% 45% 52%;font:800 16px var(--f);transform:rotate(-8deg) translateY(-3px)}
+.text ul{list-style:none;margin:0 0 16px;padding:0;max-width:68ch;display:grid;gap:8px}
+.text li{position:relative;padding-left:26px}
+.text li::before{content:"";position:absolute;left:2px;top:.62em;width:14px;height:3px;border-radius:3px;background:var(--acc);transform:rotate(-12deg)}
+.text b{color:var(--ink)}
+.prop{margin:30px 0 8px;padding:18px 22px 8px;border:2px dashed var(--acc);border-radius:16px 22px 14px 20px;background:rgba(255,255,255,.6)}
+.prop h2{margin-top:0}
+.prop h2 span{font:700 32px var(--hand);color:var(--acc)}
+.prop li::before{content:"✓";width:auto;height:auto;background:none;transform:none;top:0;left:0;font-weight:900;color:var(--acc)}
+.mat{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.mat h3{margin:0 0 6px;font:700 24px var(--hand);color:var(--ink)}
+.mat li::before{background:#c9c1ad;height:2px}
+footer{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 21px var(--hand);color:var(--mute)}
+footer button{font:700 14px var(--f);color:var(--acc);background:none;border:2px solid var(--acc);border-radius:999px;padding:6px 16px;cursor:pointer}
+@media(max-width:700px){
+  body{font-size:16.5px;padding:14px 8px 40px}
+  header{padding-right:0}
+  .note{position:relative;right:auto;top:auto;width:auto;margin:18px 6px 0 0;transform:rotate(1deg)}
+  .sheet{padding:36px 18px 28px 30px}
+  .sheet::before{left:14px}
+}
+@media print{
+  html,body{background:#fff;padding:0}
+  .back,footer button{display:none}
+  .sheet{box-shadow:none;max-width:none;padding:0 0 0 18px}
+  .sheet::after{display:none}
+  a{color:inherit}
+}
+</style></head>
+<body style="--acc:#E07A2A">
+<a class="back" href="https://a64151368-dot.github.io/Prof-and-obmin/#evidence">← Професійні спільноти та обмін досвідом</a>
+<article class="sheet">
+  <header>
+    <p class="when">педагогічна рада · 31 жовтня 2025 року</p>
+    <h1><mark>Тьюторський підхід</mark> у звичайному класі: що я перенесла з тренінгів у свій урок</h1>
+    <p class="who">Алла Сіянко, <span>учителька фізики й математики, Вищетарасівський ліцей</span></p>
+    <svg class="squig" viewBox="0 0 240 14" aria-hidden="true"><path d="M2 9 C 30 1, 50 13, 80 6 S 130 2, 160 8 S 210 12, 238 4" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></svg>
+    <aside class="note"><b>На полях</b>
+      <span>Педрада: «Інсайти в освіті»</span>
+      <span>Роль: доповідачка</span>
+      <span>Аудиторія: педагогічний колектив ліцею</span>
+      <span>Підтвердження: план роботи ліцею на 2025/2026 н. р. (засідання 31.10)</span>
+    </aside>
+  </header>
+  <div class="text">
+<h2 style="--c:#1f8a6a"><i>1</i>Звідки ці інсайти</h2>
+<p>Колеги, за останні два роки я пройшла кілька тьюторських програм ГО «Навчай для України»: тренінг з тьюторингового Catch-Up у Карпатах, «Вчитель з тьюторськими компетенціями», «Тьюторський підхід у надолуженні знань та навичок». Паралельно працюю тьюторкою з математики в проєкті «Освітній Суп». Хочу розповісти, що з цього я перенесла у звичайні уроки, бо саме це, на мою думку, може знадобитися кожному з нас.</p>
+<h2 style="--c:#e0603a"><i>2</i>Інсайт перший: спочатку діагностика, потім тема</h2>
+<p>Раніше я оцінювала клас загалом: «тему засвоїли», «тему не засвоїли». Тепер перед новою темою даю короткий тест на опорний матеріал попередніх класів. Він показує не рівень класу, а конкретні прогалини кожного учня. Учні з однаковою прогалиною працюють у міні-групі, решта йде за планом.</p>
+<p>Приклад: у задачі про кути в колі дев’ятеро з вісімнадцяти учнів обрали 123° замість правильних 114°. Коли помилка спільна, її краще розібрати з усіма разом, а не з кожним окремо. Без тесту я б цього просто не побачила.</p>
+<h2 style="--c:#7a4fd0"><i>3</i>Інсайт другий: урок має чітку структуру</h2>
+<p>Тьюторське заняття я будую з шести кроків, і тепер так само будую звичайні уроки:</p>
+<ul>
+<li><b>Check-in (2 хв): </b>настрій за шкалою 1–6 у чаті. Питаю не «як справи», а «який номер» — відповідають усі.</li>
+<li><b>Квіз або карта тем (3–5 хв): </b>діти самі позначають, що вже знають. Це вже самооцінювання.</li>
+<li><b>Робота над прогалиною (15–20 хв): </b>ядро уроку. Завдання за рівнями, у кожного своя сторінка на спільній дошці, учні пояснюють одне одному в парах.</li>
+<li><b>Пауза (1 хв): </b>дихальна вправа. Тримаю її готовою заздалегідь: під час тривоги шукати пізно.</li>
+<li><b>Закріплення (8–10 хв): </b>тренажер з автоперевіркою або прийом «знайди помилку» в готовому розв’язку.</li>
+<li><b>Check-out (2–3 хв): </b>«Що вдалося найкраще і де було важко?».</li>
+</ul>
+<p>Решта кроків лише готує до роботи над прогалиною й закріплює результат. Саме на неї я віддаю найбільше часу.</p>
+<h2 style="--c:#e09a00"><i>4</i>Інсайт третій: стан дитини — частина уроку</h2>
+<p>Після тривалих перерв у навчанні діти приходять не лише з прогалинами в знаннях, а й з утомою й тривогою. Check-in, пауза та check-out займають кілька хвилин, але без них робота над прогалиною не йде. І ще одне: запасний сценарій треба проговорити заздалегідь. Якщо зник зв’язок, учень працює в зошиті й надсилає фото в чат. Одна моя учениця так і зробила, коли не змогла підключитися, — урок для неї не перервався.</p>
+<h2 style="--c:#3a5fd0"><i>5</i>Що це дало</h2>
+<p>У тьюторській групі 9 класу середній результат діагностичного тесту зріс з 53,3 до 71,7 %. Але для мене не менш важливо інше: діти, які раніше відмовчувалися, почали самі називати, що їм незрозуміло.</p>
+<section class="prop"><h2><span>Що я пропоную колегам</span></h2>
+<ul>
+<li>Перед наступною темою дати короткий вхідний тест з 5–6 опорних завдань і подивитися, які з них «провисають» у більшості.</li>
+<li>Спробувати check-in і check-out хоча б на одному уроці на тиждень.</li>
+<li>Заздалегідь домовитися з класом, що робити, якщо урок перервався.</li>
+</ul>
+<p>Структуру заняття з відеозаписом уроку й коментарем до кожного прийому я виклала у відкритий доступ. Охоче поділюся й допоможу. Дякую за увагу.</p>
+</section>
+<section class="mat"><h3>Матеріали до виступу</h3>
+<ul>
+<li>Опис технології «Тьюторинговий Catch-Up у середній школі» з відеоуроком і методичним коментарем — <a href="https://a64151368-dot.github.io/Catch-Up/" target="_blank" rel="noopener">a64151368-dot.github.io/Catch-Up/</a></li>
+<li>Сертифікати: «Тьюторинговий catch-up у середній школі» № 04181 від 15.01.2025; «Тьюторський підхід у надолуженні знань та навичок» № ТП 23/060925 від 21.09.2025.</li>
+</ul>
+</section>
+  </div>
+  <footer><span>Алла Сіянко · Вищетарасівський ліцей</span><button type="button" onclick="window.print()">Друкувати</button></footer>
+</article>
+</body></html>
